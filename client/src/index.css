@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ink-50 text-ink-900 antialiased; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-400 ring-offset-1; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+}
+
+@layer components {
+  .card { @apply bg-white border border-ink-100 rounded-xl shadow-card; }
+  .label { @apply block text-[13px] font-semibold text-ink-700 mb-1.5; }
+  .input { @apply w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-ink-50 disabled:text-ink-400; }
+  .input-error { @apply border-red-400 focus:border-red-400 focus:ring-red-100; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700 shadow-sm; }
+  .btn-teal { @apply bg-teal-600 text-white hover:bg-teal-700 shadow-sm; }
+  .btn-outline { @apply border border-ink-200 bg-white text-ink-700 hover:bg-ink-50; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply text-ink-600 hover:bg-ink-100; }
+  .btn-sm { @apply px-2.5 py-1.5 text-[13px]; }
+  .th { @apply px-4 py-2.5 text-left text-xs font-semibold text-ink-500 bg-ink-50 border-b border-ink-100 whitespace-nowrap; }
+  .td { @apply px-4 py-3 text-sm border-b border-ink-100 align-middle; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ==========================================================================
+   Orbit OTP Verification Animation
+   - Slower 2.6s smooth orbit (one and a quarter turns = 450 degrees)
+   - 4 boxes visibly travel along the central ring
+   - Smooth collapse & settle with scale and glow
+   - Emerald verified confirmation with animated checkmark
+   ========================================================================== */
+
+.orbit-hub-animating {
+  animation: orbit-hub-spin 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  transform-origin: center center;
+}
+
+@keyframes orbit-hub-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(450deg);
+  }
+  100% {
+    transform: rotate(450deg);
+  }
+}
+
+/* Box 0 (Leftmost: -96px -> pull to (-52px, 0) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-0 {
+  animation: orbit-box-0 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-0 {
+  0% {
+    transform: translate3d(-96px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(-52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(-52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 1 (Inner Left: -32px -> pull to (0, -52px) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-1 {
+  animation: orbit-box-1 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-1 {
+  0% {
+    transform: translate3d(-32px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(0, -52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(0, -52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 2 (Inner Right: +32px -> pull to (0, 52px) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-2 {
+  animation: orbit-box-2 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-2 {
+  0% {
+    transform: translate3d(32px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(0, 52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(0, 52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 3 (Rightmost: +96px -> pull to (52px, 0) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-3 {
+  animation: orbit-box-3 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-3 {
+  0% {
+    transform: translate3d(96px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Orbit guide circle ring */
+.animate-orbit-ring {
+  animation: orbit-ring-pulse 2.6s ease-in-out forwards;
+}
+@keyframes orbit-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  15% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Compact Tile Entrance with subtle scale and glow */
+.animate-compact-tile-in {
+  animation: compact-tile-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes compact-tile-reveal {
+  0% {
+    transform: scale(0.82) translateY(6px);
+    opacity: 0;
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+  60% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 1;
+    box-shadow: 0 12px 32px -4px rgba(13, 148, 136, 0.22), 0 0 24px 4px rgba(20, 184, 166, 0.16);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    box-shadow: 0 8px 24px -3px rgba(0, 0, 0, 0.08), 0 0 16px 2px rgba(20, 184, 166, 0.1);
+  }
+}
+
+/* Verified Badge Pop with Emerald Glow */
+.animate-verified-pop {
+  animation: verified-badge-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes verified-badge-pop {
+  0% {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px 8px rgba(16, 185, 129, 0.4);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 28px -4px rgba(16, 185, 129, 0.28), 0 0 20px 2px rgba(16, 185, 129, 0.2);
+  }
+}
+
+/* Green Checkmark Spring Entrance */
+.animate-checkmark-draw {
+  animation: checkmark-draw 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes checkmark-draw {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.22) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Subtle Error Shake */
+.animate-orbit-shake {
+  animation: orbit-error-shake 0.45s ease-in-out forwards;
+}
+@keyframes orbit-error-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+/* Printing: only the invoice is visible */
+@media print {
+  body * { visibility: hidden; }
+  #invoice-print, #invoice-print * { visibility: visible; }
+  #invoice-print { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
