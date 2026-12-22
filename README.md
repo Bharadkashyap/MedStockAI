@@ -378,8 +378,8 @@ EMAIL_FROM="MedStock AI" <notifications@yourhospital.com>
 
 ### 2. Sterling Hospital Demo Setup
 - **Pre-configured Turnkey Demo**:
-  - **Hospital Admin**: `bharadkashyap5@gmail.com` (Password: `Admin@123`)
-  - **Pharmacist**: `dp6045463@gmail.com` (Password: `Admin@123`)
+  - **Hospital Admin**: `admin@gmail.com` (Password: `Admin@123`)
+  - **Pharmacist**: `pharmacist@gmail.com` (Password: `Admin@123`)
   - **Blood Bank Staff**: `blood.sterling@medstock.com` (Password: `Admin@123`)
 - **Rich Seed Data**: Includes 25 medicines across categories, healthy batches, near-expiry alerts, low-stock notifications, 62 blood units across all 8 blood groups (Whole Blood, PRBCs, Platelets, FFP), suppliers, purchase orders, 1,600+ historical billing transactions, physical counts, pending tasks, and inter-hospital transfer requests with full data isolation.
 
