@@ -36,20 +36,6 @@ npm run dev                 # App on http://localhost:5173
 
 Open **http://localhost:5173**.
 
-| Role | Email | Password |
-|---|---|---|
-| **Sterling Hospital Demo (Rajkot)** | | |
-| ↳ Hospital Admin | `bharadkashyap5@gmail.com` | `Admin@123` |
-| ↳ Pharmacist | `dp6045463@gmail.com` | `Admin@123` |
-| ↳ Blood Bank Staff | `blood.sterling@medstock.com` | `Admin@123` |
-| **Super Admin** | `superadmin@medstock.com` | `Super@123` |
-| **Shree Sai Multispecialty (Rajkot)** | | |
-| ↳ Hospital Admin | `admin@medstock.com` | `Admin@123` |
-| ↳ Pharmacists | `staff@medstock.com`, `rahul@medstock.com` | `Staff@123` |
-| ↳ Blood Bank Staff | `blood@medstock.com` | `Blood@123` |
-| **City Care Hospital (Ahmedabad)** | `admin2@` / `pharma2@` / `blood2@medstock.com` | `Admin@123` / `Staff@123` / `Blood@123` |
-| **Lifeline Medical Centre (Surat)** | `admin3@` / `pharma3@` / `blood3@medstock.com` | `Admin@123` / `Staff@123` / `Blood@123` |
-| **Green Cross Clinic (pending)** | `admin4@medstock.com` | `Admin@123` (pending Super Admin approval) |
 
 `npm run seed` can be re-run any time; it wipes and rebuilds the demo data. All dates are relative to *today*, so the demo always contains expired, near-expiry, low-stock and slow-moving examples.
 
