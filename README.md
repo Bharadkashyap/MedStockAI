@@ -39,8 +39,8 @@ Open **http://localhost:5173**.
 | Role | Email | Password |
 |---|---|---|
 | **Sterling Hospital Demo (Rajkot)** | | |
-| ↳ Hospital Admin | `bharadkashyap5@gmail.com` | `Admin@123` |
-| ↳ Pharmacist | `dp6045463@gmail.com` | `Admin@123` |
+| ↳ Hospital Admin | `bharadkashyap@gmail.com` | `Admin@123` |
+| ↳ Pharmacist | `dp604546@gmail.com` | `Admin@123` |
 | ↳ Blood Bank Staff | `blood.sterling@medstock.com` | `Admin@123` |
 | **Super Admin** | `superadmin@medstock.com` | `Super@123` |
 | **Shree Sai Multispecialty (Rajkot)** | | |
@@ -392,8 +392,8 @@ EMAIL_FROM="MedStock AI" <notifications@yourhospital.com>
 
 ### 2. Sterling Hospital Demo Setup
 - **Pre-configured Turnkey Demo**:
-  - **Hospital Admin**: `bharadkashyap5@gmail.com` (Password: `Admin@123`)
-  - **Pharmacist**: `dp6045463@gmail.com` (Password: `Admin@123`)
+  - **Hospital Admin**: `bharadkashyap@gmail.com` (Password: `Admin@123`)
+  - **Pharmacist**: `dp604546@gmail.com` (Password: `Admin@123`)
   - **Blood Bank Staff**: `blood.sterling@medstock.com` (Password: `Admin@123`)
 - **Rich Seed Data**: Includes 25 medicines across categories, healthy batches, near-expiry alerts, low-stock notifications, 62 blood units across all 8 blood groups (Whole Blood, PRBCs, Platelets, FFP), suppliers, purchase orders, 1,600+ historical billing transactions, physical counts, pending tasks, and inter-hospital transfer requests with full data isolation.
 
