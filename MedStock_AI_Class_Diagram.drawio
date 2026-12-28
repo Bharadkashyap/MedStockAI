@@ -1,0 +1,148 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="medstock_class_diagram" name="MedStock AI Class Diagram">
+    <mxGraphModel dx="1493" dy="764" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hospital" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="Hospital&#xa;--------------------------------------------&#xa;- hospitalId : String&#xa;- name : String&#xa;- email : String&#xa;- phone : String&#xa;--------------------------------------------&#xa;+ registerHospital() : Boolean&#xa;+ getDetails() : Object" vertex="1">
+          <mxGeometry height="150" width="230" x="700" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="medicine" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="Medicine&#xa;--------------------------------------------&#xa;- medicineId : String&#xa;- name : String&#xa;- category : String&#xa;- reorderLevel : Integer&#xa;--------------------------------------------&#xa;+ addMedicine() : Boolean&#xa;+ checkStockRisk() : String" vertex="1">
+          <mxGeometry height="170" width="170" x="440" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="Batch&#xa;--------------------------------------------&#xa;- batchNumber : String&#xa;- expiryDate : Date&#xa;- quantity : Integer&#xa;- mrp : Double&#xa;--------------------------------------------&#xa;+ allocateFEFO() : Boolean&#xa;+ deductStock() : Boolean" vertex="1">
+          <mxGeometry height="170" width="170" x="440" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="exchange" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="EmergencyExchange&#xa;--------------------------------------------&#xa;- requestId : String&#xa;- resourceType : String&#xa;- quantity : Integer&#xa;- status : String&#xa;--------------------------------------------&#xa;+ createRequest() : Boolean&#xa;+ confirmReceipt() : Boolean" vertex="1">
+          <mxGeometry height="150" width="180" x="635" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="blood" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="BloodUnit&#xa;--------------------------------------------&#xa;- bagNumber : String&#xa;- bloodGroup : String&#xa;- expiryDate : Date&#xa;- status : String&#xa;--------------------------------------------&#xa;+ reserveUnit() : Boolean&#xa;+ issueUnit() : Boolean" vertex="1">
+          <mxGeometry height="170" width="170" x="840" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="User&#xa;--------------------------------------------&#xa;- userId : String&#xa;- name : String&#xa;- email : String&#xa;- role : String&#xa;- isActive : Boolean&#xa;--------------------------------------------&#xa;+ login() : Token&#xa;+ verifyOTP() : Boolean" vertex="1">
+          <mxGeometry height="190" width="170" x="1035" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="sale" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.5;fontColor=#0f172a;" value="Sale&#xa;--------------------------------------------&#xa;- invoiceNumber : String&#xa;- customerName : String&#xa;- totalAmount : Double&#xa;- status : String&#xa;--------------------------------------------&#xa;+ createSale() : Sale&#xa;+ cancelSale() : Boolean" vertex="1">
+          <mxGeometry height="170" width="170" x="440" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_hosp_med" edge="1" parent="1" source="hospital" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=1;startSize=8;fontColor=#0f172a;fontSize=11;" target="medicine" value="manages">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="280" />
+              <mxPoint x="525" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_med_1" connectable="0" parent="edge_hosp_med" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="1" as="geometry">
+            <mxPoint x="-5" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_med_n" connectable="0" parent="edge_hosp_med" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="1" as="geometry">
+            <mxPoint x="-12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_med_batch" edge="1" parent="1" source="medicine" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=1;startSize=8;fontColor=#0f172a;fontSize=11;" target="batch" value="contains">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_med_batch_1" connectable="0" parent="edge_med_batch" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.7" y="1" as="geometry">
+            <mxPoint x="10" y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_med_batch_n" connectable="0" parent="edge_med_batch" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.7" y="1" as="geometry">
+            <mxPoint x="10" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_batch_sale" edge="1" parent="1" source="batch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#2563eb;strokeWidth=1.5;endArrow=open;endSize=8;fontColor=#0f172a;fontSize=11;" target="sale" value="supplies">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_batch_sale_1" connectable="0" parent="edge_batch_sale" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.7" y="1" as="geometry">
+            <mxPoint x="10" y="5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_batch_sale_n" connectable="0" parent="edge_batch_sale" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.7" y="1" as="geometry">
+            <mxPoint x="10" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_hosp_exch" edge="1" parent="1" source="hospital" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=0;startSize=8;fontColor=#0f172a;fontSize=11;" target="exchange" value="participates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="280" />
+              <mxPoint x="725" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_exch_1" connectable="0" parent="edge_hosp_exch" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="1" as="geometry">
+            <mxPoint x="-5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_exch_n" connectable="0" parent="edge_hosp_exch" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="1" as="geometry">
+            <mxPoint x="-10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_hosp_blood" edge="1" parent="1" source="hospital" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=1;startSize=8;fontColor=#0f172a;fontSize=11;" target="blood" value="stores">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="280" />
+              <mxPoint x="925" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_blood_1" connectable="0" parent="edge_hosp_blood" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="1" as="geometry">
+            <mxPoint x="5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_blood_n" connectable="0" parent="edge_hosp_blood" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="1" as="geometry">
+            <mxPoint x="10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_hosp_user" edge="1" parent="1" source="hospital" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=1;startSize=8;fontColor=#0f172a;fontSize=11;" target="user" value="employs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="270" />
+              <mxPoint x="1120" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_user_1" connectable="0" parent="edge_hosp_user" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="1" as="geometry">
+            <mxPoint x="5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_user_n" connectable="0" parent="edge_hosp_user" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="1" as="geometry">
+            <mxPoint x="12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_hosp_sale" edge="1" parent="1" source="hospital" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;endArrow=none;startArrow=diamond;startFill=1;startSize=8;fontColor=#0f172a;fontSize=11;" target="sale" value="generates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="250" />
+              <mxPoint x="1220" y="250" />
+              <mxPoint x="1220" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_sale_1" connectable="0" parent="edge_hosp_sale" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;fontSize=10;fontColor=#475569;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.95" y="1" as="geometry">
+            <mxPoint x="10" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_hosp_sale_n" connectable="0" parent="edge_hosp_sale" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=top;fontSize=10;fontColor=#475569;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.95" y="1" as="geometry">
+            <mxPoint x="15" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

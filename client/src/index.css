@@ -1,0 +1,384 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Soft Pastel Fusion Palette */
+  --color-lavender: #A78BFA;
+  --color-lavender-deep: #8B75E8;
+  --color-lavender-action: #765ED8;
+  --color-purple-soft: #C4B5FD;
+  --color-pink-pastel: #F4B8D0;
+  --color-rose-soft: #F8D6E4;
+  --color-blue-ice: #B9DDF7;
+  --color-blue-sky: #91C9EF;
+  --color-periwinkle: #B8C5F5;
+
+  /* Surfaces */
+  --surface-bg: #F8F8FC;
+  --surface-secondary: #F2F3FA;
+  --surface-white: #FFFFFF;
+  --surface-lavender: #F3EFFF;
+  --surface-pink: #FFF1F6;
+  --surface-blue: #EEF7FF;
+
+  /* Typography */
+  --text-primary: #28283D;
+  --text-secondary: #70738A;
+  --text-muted: #9A9CB0;
+
+  /* Borders */
+  --border-default: #E8E6F0;
+  --border-lavender: #DDD4F8;
+  --border-blue: #D7EAF8;
+
+  /* Collapsible Sidebar Dimensions */
+  --sidebar-width-expanded: 250px;
+  --sidebar-width-collapsed: 72px;
+  --sidebar-transition: 250ms ease-in-out;
+
+  /* Semantic */
+  --semantic-success: #229B73;
+  --semantic-warning: #D99A35;
+  --semantic-danger: #DC5D72;
+  --semantic-info: #548FD6;
+
+  /* Signature Gradients */
+  --grad-lavender: linear-gradient(135deg, #C4B5FD 0%, #A78BFA 52%, #D8C7FF 100%);
+  --grad-pink: linear-gradient(135deg, #F8D6E4 0%, #F4B8D0 52%, #EAC7F4 100%);
+  --grad-ice: linear-gradient(135deg, #D6EEFF 0%, #B9DDF7 52%, #C7D9FA 100%);
+  --grad-fusion: linear-gradient(135deg, #C4B5FD 0%, #F4B8D0 52%, #B9DDF7 100%);
+  --grad-sky: linear-gradient(135deg, #A78BFA 0%, #B8C5F5 52%, #91C9EF 100%);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased;
+  }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-300 ring-offset-1; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-200; }
+}
+
+@layer components {
+  .card { @apply bg-white border border-ink-200 rounded-xl shadow-card; }
+  .label { @apply block text-[13px] font-semibold text-ink-700 mb-1.5; }
+  .input { @apply w-full min-h-[38px] rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 transition duration-150 hover:border-lavender-200 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-ink-100/70 disabled:text-ink-400; }
+  .input-error { @apply border-danger-500/70 focus:border-danger-500 focus:ring-danger-100; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition duration-150 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 whitespace-nowrap; }
+  .btn-primary {
+    background-image: linear-gradient(135deg, #8B75E8 0%, #745CD6 100%);
+    @apply text-white shadow-btn-lavender hover:brightness-[1.04] hover:shadow-card-hover;
+  }
+  .btn-teal {
+    background-image: linear-gradient(135deg, #6BA9E5 0%, #548FD6 100%);
+    @apply text-white shadow-sm hover:brightness-[1.04];
+  }
+  .btn-outline { @apply border border-ink-200 bg-white text-ink-700 hover:bg-lavender-50/70 hover:border-lavender-200 hover:text-ink-900; }
+  .btn-danger { @apply bg-danger-500 text-white hover:bg-danger-600 shadow-sm; }
+  .btn-ghost { @apply text-ink-600 hover:bg-lavender-50 hover:text-ink-900; }
+  .btn-sm { @apply px-2.5 py-1.5 text-[13px]; }
+  .th { @apply px-4 py-2.5 text-left text-[11px] uppercase tracking-wider font-semibold text-ink-500 bg-[#F5F4FB] border-b border-ink-200 whitespace-nowrap; }
+  .td { @apply px-4 py-3 text-sm text-ink-800 border-b border-ink-100 align-middle; }
+  .skeleton { @apply animate-pulse rounded-md bg-[#ECEAF7]; }
+  .accent-strip-fusion { background-image: var(--grad-fusion); }
+  .accent-strip-lavender { background-image: var(--grad-lavender); }
+  .accent-strip-pink { background-image: var(--grad-pink); }
+  .accent-strip-ice { background-image: var(--grad-ice); }
+  .accent-strip-sky { background-image: var(--grad-sky); }
+  .pastel-canvas {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(196, 181, 253, 0.28), transparent 42%),
+      radial-gradient(circle at 86% 20%, rgba(244, 184, 208, 0.24), transparent 40%),
+      radial-gradient(circle at 52% 88%, rgba(185, 221, 247, 0.30), transparent 46%),
+      #F8F8FC;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Collapsible push sidebar smooth layout transitions (no overlap, no flicker) */
+  .sidebar-shell {
+    transition:
+      width var(--sidebar-transition),
+      min-width var(--sidebar-transition);
+    will-change: width, min-width;
+  }
+  .sidebar-label-fade {
+    transition:
+      opacity 180ms ease-in-out,
+      max-width var(--sidebar-transition),
+      margin var(--sidebar-transition);
+  }
+}
+
+/* Lightweight entrance animations for menus, modals, toolbars & drawers */
+@keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-pop-in { from { opacity: 0; transform: translateY(4px) scale(0.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ui-slide-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.animate-in.fade-in { animation: ui-fade-in 0.14s ease-out both; }
+.animate-in.fade-in.zoom-in-95 { animation: ui-pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-in.slide-in-from-left { animation: ui-slide-left 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-pop { animation: ui-pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ==========================================================================
+   Orbit OTP Verification Animation
+   - Slower 2.6s smooth orbit (one and a quarter turns = 450 degrees)
+   - 4 boxes visibly travel along the central ring
+   - Smooth collapse & settle with scale and glow
+   - Emerald verified confirmation with animated checkmark
+   ========================================================================== */
+
+.orbit-hub-animating {
+  animation: orbit-hub-spin 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  transform-origin: center center;
+}
+
+@keyframes orbit-hub-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(450deg);
+  }
+  100% {
+    transform: rotate(450deg);
+  }
+}
+
+/* Box 0 (Leftmost: -96px -> pull to (-52px, 0) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-0 {
+  animation: orbit-box-0 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-0 {
+  0% {
+    transform: translate3d(-96px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(-52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(-52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 1 (Inner Left: -32px -> pull to (0, -52px) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-1 {
+  animation: orbit-box-1 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-1 {
+  0% {
+    transform: translate3d(-32px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(0, -52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(0, -52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 2 (Inner Right: +32px -> pull to (0, 52px) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-2 {
+  animation: orbit-box-2 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-2 {
+  0% {
+    transform: translate3d(32px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(0, 52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(0, 52px, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Box 3 (Rightmost: +96px -> pull to (52px, 0) -> visibly orbit 450deg -> collapse to (0,0)) */
+.orbit-box-3 {
+  animation: orbit-box-3 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+@keyframes orbit-box-3 {
+  0% {
+    transform: translate3d(96px, 0, 0) scale(1);
+    opacity: 1;
+    border-radius: 1rem;
+  }
+  14% {
+    transform: translate3d(52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  86% {
+    transform: translate3d(52px, 0, 0) scale(0.94);
+    opacity: 1;
+    border-radius: 9999px;
+  }
+  98% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+/* Orbit guide circle ring */
+.animate-orbit-ring {
+  animation: orbit-ring-pulse 2.6s ease-in-out forwards;
+}
+@keyframes orbit-ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  15% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Compact Tile Entrance with subtle scale and glow */
+.animate-compact-tile-in {
+  animation: compact-tile-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes compact-tile-reveal {
+  0% {
+    transform: scale(0.82) translateY(6px);
+    opacity: 0;
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+  60% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 1;
+    box-shadow: 0 12px 32px -4px rgba(13, 148, 136, 0.22), 0 0 24px 4px rgba(20, 184, 166, 0.16);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    box-shadow: 0 8px 24px -3px rgba(0, 0, 0, 0.08), 0 0 16px 2px rgba(20, 184, 166, 0.1);
+  }
+}
+
+/* Verified Badge Pop with Emerald Glow */
+.animate-verified-pop {
+  animation: verified-badge-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes verified-badge-pop {
+  0% {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px 8px rgba(16, 185, 129, 0.4);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 28px -4px rgba(16, 185, 129, 0.28), 0 0 20px 2px rgba(16, 185, 129, 0.2);
+  }
+}
+
+/* Green Checkmark Spring Entrance */
+.animate-checkmark-draw {
+  animation: checkmark-draw 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes checkmark-draw {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.22) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Subtle Error Shake */
+.animate-orbit-shake {
+  animation: orbit-error-shake 0.45s ease-in-out forwards;
+}
+@keyframes orbit-error-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+/* Printing: only the active print container (invoice or barcode labels) is visible */
+@media print {
+  body * { visibility: hidden; }
+  #invoice-print, #invoice-print *,
+  #barcode-print-area, #barcode-print-area * { visibility: visible; }
+  #invoice-print, #barcode-print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
