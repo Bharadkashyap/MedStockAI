@@ -1,4 +1,4 @@
-import { AppError } from '../utils/helpers.js';
+import { AppError } from "../utils/helpers.js";
 
 /**
  * In-memory sliding-window rate limiter for sensitive authentication endpoints.
@@ -11,30 +11,34 @@ import { AppError } from '../utils/helpers.js';
 export function rateLimiter({
   windowMs = 5 * 60 * 1000,
   max = 20,
-  message = 'Too many requests. Please try again later.',
-  keyGenerator = (req) => req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown',
+  message = "Too many requests. Please try again later.",
+  keyGenerator = (req) =>
+    req.ip ||
+    req.headers["x-forwarded-for"] ||
+    req.socket.remoteAddress ||
+    "unknown",
 } = {}) {
   const store = new Map();
 
   // Periodic cleanup of expired entries every 2 minutes
-  const timer = setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of store.entries()) {
-      if (now > record.resetTime) {
-        store.delete(key);
+  const timer = setInterval(
+    () => {
+      const now = Date.now();
+      for (const [key, record] of store.entries()) {
+        if (now > record.resetTime) {
+          store.delete(key);
+        }
       }
-    }
-  }, 2 * 60 * 1000);
+    },
+    2 * 60 * 1000,
+  );
   if (timer.unref) timer.unref();
-
-
-
-
-  
-
   return (req, res, next) => {
     // In test environment, do not throttle unless explicitly enabled
-    if (process.env.NODE_ENV === 'test' && !process.env.ENABLE_TEST_RATE_LIMIT) {
+    if (
+      process.env.NODE_ENV === "test" &&
+      !process.env.ENABLE_TEST_RATE_LIMIT
+    ) {
       return next();
     }
 
@@ -52,12 +56,12 @@ export function rateLimiter({
     const remaining = Math.max(0, max - record.count);
     const retryAfter = Math.ceil((record.resetTime - now) / 1000);
 
-    res.setHeader('X-RateLimit-Limit', max);
-    res.setHeader('X-RateLimit-Remaining', remaining);
-    res.setHeader('X-RateLimit-Reset', Math.ceil(record.resetTime / 1000));
+    res.setHeader("X-RateLimit-Limit", max);
+    res.setHeader("X-RateLimit-Remaining", remaining);
+    res.setHeader("X-RateLimit-Reset", Math.ceil(record.resetTime / 1000));
 
     if (record.count > max) {
-      res.setHeader('Retry-After', retryAfter);
+      res.setHeader("Retry-After", retryAfter);
       return next(new AppError(message, 429));
     }
 
@@ -68,12 +72,15 @@ export function rateLimiter({
 export const authLimiter = rateLimiter({
   windowMs: 5 * 60 * 1000,
   max: 20,
-  message: 'Too many authentication attempts. Please try again after 5 minutes.',
+  message:
+    "Too many authentication attempts. Please try again after 5 minutes.",
 });
 
 export const resendLimiter = rateLimiter({
   windowMs: 5 * 60 * 1000,
   max: 5,
-  message: 'Too many verification code requests. Please wait before trying again.',
-  keyGenerator: (req) => `${req.ip || 'ip'}:${req.body?.email || req.body?.tempToken || ''}`,
+  message:
+    "Too many verification code requests. Please wait before trying again.",
+  keyGenerator: (req) =>
+    `${req.ip || "ip"}:${req.body?.email || req.body?.tempToken || ""}`,
 });
