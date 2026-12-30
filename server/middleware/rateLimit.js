@@ -6,7 +6,10 @@ import { AppError } from "../utils/helpers.js";
  * @param {number} options.windowMs - Time window in milliseconds (default: 5 min)
  * @param {number} options.max - Maximum allowed requests per window (default: 15)
  * @param {string} options.message - Error message when rate limited
- * @param {Function} options.keyGenerator - Custom key extractor
+ *
+ *
+ * @param {Function} options.keyGenerator - Custom key extractor.
+ *
  */
 export function rateLimiter({
   windowMs = 5 * 60 * 1000,
