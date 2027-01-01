@@ -17,7 +17,7 @@ const lineSchema = new mongoose.Schema({
   mrp: { type: Number, required: true },
   gstPercent: { type: Number, default: 0 },
   costPrice: { type: Number, default: 0 },
-  lineTotal: { type: Number, required: true },
+  lineTotal: {  type: Number,  required: true  },
 });
 
 const saleSchema = new mongoose.Schema(
