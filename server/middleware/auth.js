@@ -11,7 +11,6 @@ export const protect = asyncHandler(async (req, res, next) => {
   const token = header.startsWith("Bearer ") ? header.split(" ")[1] : null;
   if (!token) throw new AppError("Please log in to continue", 401);
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
   if (decoded.type && decoded.type !== "access") {
     throw new AppError(
       "Please complete two-factor verification to authenticate your session",
